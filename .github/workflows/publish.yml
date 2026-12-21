@@ -1,0 +1,45 @@
+name: Publish verified Windows release v1.3.4
+on:
+  push:
+    branches: [publish-v1.3.4-fold]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'baphont/JCW-STL' && github.actor == 'baphont'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the release SHA-256 and upload the verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: baphont/JCW-STL
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download v1.3.3 --pattern JCW-STL.exe
+          echo '121bc0f3744166fdc452613cd0d403a3bad2e36d198f51b0d9af6a5aef8b7a18  JCW-STL.exe' | sha256sum --check -
+          gh api repos/baphont/JCW-STL/git/blobs/768df076e94c307b80f34dd08635f260051c346d --jq .content | base64 -d > JCW-STL.exe.delta.gz
+          echo '6b7c0981b01b26d086ed2e917e8f72e17db804794ec67013ca433dac195e76a6  JCW-STL.exe.delta.gz' | sha256sum --check -
+          gzip -dc JCW-STL.exe.delta.gz | git apply --no-index --binary -p2
+          echo '5c34db849bda6e81d65304a250d927bc6a7732f494eb1e97d9e1817d4304c3d7  JCW-STL.exe' | sha256sum --check -
+          cat > notes.md <<'ENDNOTES'
+          JCW-STL 會在電腦上逐一檢查 STL 模型，標出破洞邊緣、重複面和三角面互相穿過的位置。你可以在模型上逐處查看，確認哪些地方需要修補。檢查過程不需連網，也不會修改原檔。
+          
+          ### 檢查 STL 模型
+          
+          可一次檢查多個檔案，也可以複製文字報告。程式只標示問題，不會自動修補模型。
+          
+          **[下載 JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.4/JCW-STL.exe)**
+          
+          ---
+          
+          適用於 Windows 64 位元，下載後直接開啟，免安裝。首次啟動或更新後第一次開啟時，需要稍等程式解壓。
+          
+          [使用說明與畫面預覽](https://github.com/baphont/JCW-STL/blob/v1.3.4/README.zh-TW.md) · [原始碼](https://github.com/baphont/JCW-STL/archive/refs/tags/v1.3.4.zip)
+          
+          本版更新內建的 [WAAKU Fold 0.225](https://github.com/baphont/WAAKU-Fold/releases/tag/v0.225) 字型，調整 S、5 和全形 Ｓ、５ 的筆畫，字寬和軟體功能不變。
+          
+          執行檔尚未簽署，可在下方 Assets 核對 SHA-256。
+          ENDNOTES
+          gh release create v1.3.4 JCW-STL.exe --target ed1453a9375438b574834fe96970ddfdd48a12af --title 'JCW-STL 1.3.4｜離線 STL 網格檢查與異常定位' --notes-file notes.md
