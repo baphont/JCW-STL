@@ -8,7 +8,7 @@ JCW-STL checks one or more STL files offline and marks open edges, duplicate fac
 
 ## Download and start
 
-Windows x64 · v1.3.3　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.3/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[Download source ZIP](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
+Windows x64 · v1.3.4　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.4/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[Download source ZIP](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
 
 Open the Windows x64 EXE directly. It includes Python. The first launch after each download or update can take a moment while the app unpacks its files to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those files.
 
@@ -59,7 +59,7 @@ python -m venv .venv
 
 To start with an empty window, run `.\.venv\Scripts\python.exe .`. You can also start `JCW-STL.exe` directly or drop files onto it.
 
-Older lightweight launchers that require an external Python installation check `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use one of these variables, set it to the full path of a compatible Python executable. The single-file v1.3.3 download needs none of these settings.
+Older lightweight launchers that require an external Python installation check `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use one of these variables, set it to the full path of a compatible Python executable. The single-file v1.3.4 download needs none of these settings.
 
 ## Test and build
 

@@ -8,7 +8,7 @@ JCW-STL 會在電腦上逐一檢查 STL 模型，標出破洞邊緣、重複面�
 
 ## 下載與啟動
 
-Windows x64 · v1.3.3　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.3/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[下載原始碼 ZIP](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
+Windows x64 · v1.3.4　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.4/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[下載原始碼 ZIP](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
 
 Windows x64 的單檔 EXE 可直接開啟，免裝 Python。首次啟動或更新後第一次開啟時，程式會把元件解壓到 `%LOCALAPPDATA%\JC.WORK\Runtime`，需要稍等。之後會沿用已解壓的元件。
 
@@ -61,7 +61,7 @@ python -m venv .venv
 
 `build.py` 可建置 Windows 執行檔。`__main__.py` 管理介面與獨立檢查程序，inspect_stl.py 提供幾何檢查，viewer.py 繪製投影。原始碼採 [MIT](LICENSE) 授權，相依套件各依其授權條款。
 
-若仍在使用需要外部 Python 的舊版輕量啟動器，它會依序查找 `JCW_STL_PYTHON`、`JCF_STL_PYTHON`、同層的 `.venv\Scripts\pythonw.exe` 及 FreeCAD 1.1 的 Python。上方的 v1.3.3 單檔版不需這些設定。
+若仍在使用需要外部 Python 的舊版輕量啟動器，它會依序查找 `JCW_STL_PYTHON`、`JCF_STL_PYTHON`、同層的 `.venv\Scripts\pythonw.exe` 及 FreeCAD 1.1 的 Python。上方的 v1.3.4 單檔版不需這些設定。
 
 [回報問題](https://github.com/baphont/JCW-STL/issues) 時請附上版本、預期結果和可公開的最小測試模型。請勿上傳客戶設計圖。
 

@@ -8,7 +8,7 @@ JCW-STL は複数の STL ファイルをオフラインで検査し、穴の縁�
 
 ## ダウンロードと起動
 
-Windows x64 · v1.3.3　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.3/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[ソースコードをダウンロード（ZIP）](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
+Windows x64 · v1.3.4　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.4/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[ソースコードをダウンロード（ZIP）](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
 
 Windows x64 版の EXE は Python をインストールせずに実行できます。初回と更新後の初回は `%LOCALAPPDATA%\JC.WORK\Runtime` に必要なファイルを展開するため、起動に少し時間がかかります。次回からは展開済みのファイルを使います。
 
@@ -59,7 +59,7 @@ python -m venv .venv
 
 空の画面で起動する場合は `.\.venv\Scripts\python.exe .` を実行します。`JCW-STL.exe` を直接開くことも、STL ファイルを EXE にドロップすることもできます。
 
-外部の Python を使う旧版の軽量ランチャーは、環境変数 `JCW_STL_PYTHON`、旧名の `JCF_STL_PYTHON`、EXE と同じフォルダーの `.venv\Scripts\pythonw.exe`、標準の場所にインストールした FreeCAD 1.1 の `pythonw.exe` の順に探します。環境変数を使う場合は Python 実行ファイルのフルパスを指定してください。上記の v1.3.3 単体版ではこれらの設定は不要です。
+外部の Python を使う旧版の軽量ランチャーは、環境変数 `JCW_STL_PYTHON`、旧名の `JCF_STL_PYTHON`、EXE と同じフォルダーの `.venv\Scripts\pythonw.exe`、標準の場所にインストールした FreeCAD 1.1 の `pythonw.exe` の順に探します。環境変数を使う場合は Python 実行ファイルのフルパスを指定してください。上記の v1.3.4 単体版ではこれらの設定は不要です。
 
 ## テストとビルド
 

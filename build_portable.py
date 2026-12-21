@@ -11,7 +11,7 @@ from PIL import Image
 
 def build(dest):
     root = Path(__file__).resolve().parent
-    version = "1.3.3.0"
+    version = "1.3.4.0"
     number = tuple(map(int, version.split(".")))
     with tempfile.TemporaryDirectory(prefix="jcw-stl-build-") as scratch:
         icon = Path(scratch) / "app.ico"
